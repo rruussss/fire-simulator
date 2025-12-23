@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forest Fire Model (Drossel–Schwabl)</title>
+    <meta
+      name="description"
+      content="Interactive Drossel–Schwabl forest fire simulator (growth + lightning) with seeded randomness and fire-size histogram."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="title">
+        <div class="h1">Forest Fire Model (Drossel–Schwabl)</div>
+        <div class="sub">Growth + lightning on a 2D lattice · seeded · real-time histogram</div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnToggle" class="btn primary" type="button">Start</button>
+        <button id="btnStep" class="btn" type="button" title="Run one animation frame worth of steps">Step</button>
+        <button id="btnReset" class="btn" type="button">Reset</button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Simulation controls">
+      <div class="control">
+        <label for="pGrowth">
+          Growth probability (p):
+          <span id="pGrowthLabel" class="mono"></span>
+        </label>
+        <input id="pGrowth" type="range" min="0" max="0.05" step="0.0001" value="0.01" />
+      </div>
+
+      <div class="control">
+        <label for="fLog">
+          Lightning strike probability (f):
+          <span id="fLabel" class="mono"></span>
+        </label>
+        <input id="fLog" type="range" min="-8" max="-3" step="0.1" value="-5" />
+      </div>
+
+      <div class="control">
+        <label for="stepsPerFrame">
+          Steps per frame (growth):
+          <span id="stepsLabel" class="mono"></span>
+        </label>
+        <input id="stepsPerFrame" type="range" min="1" max="5000" step="1" value="1000" />
+      </div>
+
+      <div class="control seed">
+        <label for="seed">Seed:</label>
+        <div class="seed-row">
+          <input id="seed" class="seed-input mono" type="text" value="42" inputmode="numeric" />
+          <button id="btnNewSeed" class="btn small" type="button" title="Generate a random seed">Random</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="panel sim">
+        <div class="panel-head">
+          <div class="panel-title">Lattice</div>
+          <div class="stats mono" id="stats"></div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="simCanvas" width="256" height="256" aria-label="Forest fire simulation grid"></canvas>
+        </div>
+        <div class="legend mono">
+          <span class="dot empty"></span> empty
+          <span class="dot tree"></span> tree
+          <span class="dot fire"></span> burning
+        </div>
+      </section>
+
+      <section class="panel chart">
+        <div class="panel-head">
+          <div class="panel-title">Fire size distribution</div>
+          <div class="panel-sub mono">normalized count (log scale)</div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="histCanvas" width="420" height="420" aria-label="Histogram of fire sizes"></canvas>
+        </div>
+        <div class="hint">
+          Tip: let it run for a while; the distribution stabilizes as fires accumulate.
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <span class="mono">Model:</span> Drossel–Schwabl forest fire model (discrete-time, synchronous update).
+      </div>
+      <div class="mono">
+        <a href="./README.md">README</a>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+
+
